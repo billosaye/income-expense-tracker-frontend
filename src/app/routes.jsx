@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import ProtectedRoute from "../auth/ProtectedRoute";
+import RootLayout from "./RootLayout";
 
 import Login from "../pages/Login";
 import Register from "../pages/Register";
@@ -11,24 +12,28 @@ import Report from "../pages/Report";
 import NotFound from "../pages/NotFound";
 
 export const router = createBrowserRouter([
-  // Default route
-  { path: "/", element: <Navigate to="/dashboard" replace /> },
-
-  // Public routes
-  { path: "/login", element: <Login /> },
-  { path: "/register", element: <Register /> },
-
-  // Protected routes
   {
-    element: <ProtectedRoute />,
+    element: <RootLayout />,
     children: [
-      { path: "/dashboard", element: <Dashboard /> },
-      { path: "/income", element: <Income /> },
-      { path: "/expenses", element: <Expenses /> },
-      { path: "/report", element: <Report /> }
-    ]
-  },
+      { path: "/", element: <Navigate to="/dashboard" replace /> },
 
-  // 404
-  { path: "*", element: <NotFound /> }
+      // Public
+      { path: "/login", element: <Login /> },
+      { path: "/register", element: <Register /> },
+
+      // Protected
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: "/dashboard", element: <Dashboard /> },
+          { path: "/income", element: <Income /> },
+          { path: "/expenses", element: <Expenses /> },
+          { path: "/report", element: <Report /> }
+        ]
+      },
+
+      // 404
+      { path: "*", element: <NotFound /> }
+    ]
+  }
 ]);
