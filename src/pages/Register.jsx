@@ -31,7 +31,7 @@ export default function Login() {
 
   return (
     <div className="container py-5" style={{ maxWidth: 420 }}>
-      <h1 className="h3 mb-3">Login</h1>
+      <h1 className="h3 mb-3">Register</h1>
 
       <form onSubmit={handleSubmit} className="card p-3">
         <div className="mb-3">
