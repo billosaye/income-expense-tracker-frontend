@@ -1,7 +1,8 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
-import ProtectedRoute from "../auth/ProtectedRoute";
 import RootLayout from "./RootLayout";
+import ProtectedRoute from "../auth/ProtectedRoute";
+import MainLayout from "../components/layout/MainLayout";
 
 import Login from "../pages/Login";
 import Register from "../pages/Register";
@@ -25,15 +26,20 @@ export const router = createBrowserRouter([
       {
         element: <ProtectedRoute />,
         children: [
-          { path: "/dashboard", element: <Dashboard /> },
-          { path: "/income", element: <Income /> },
-          { path: "/expenses", element: <Expenses /> },
-          { path: "/report", element: <Report /> }
+          {
+            element: <MainLayout />,
+            children: [
+              { path: "/dashboard", element: <Dashboard /> },
+              { path: "/income", element: <Income /> },
+              { path: "/expenses", element: <Expenses /> },
+              { path: "/report", element: <Report /> }
+            ]
+          }
         ]
       },
 
-      // 404
-      { path: "*", element: <NotFound /> }
+      // { path: "*", element: <NotFound /> }
     ]
   }
 ]);
+
