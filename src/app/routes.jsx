@@ -10,7 +10,7 @@ import Dashboard from "../pages/Dashboard";
 import Income from "../pages/Income";
 import Expenses from "../pages/Expenses";
 import Report from "../pages/Report";
-import NotFound from "../pages/NotFound";
+
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
 
       // Protected
       {
-        element: <ProtectedRoute />,
+        element: <ProtectedRoute />, 
         children: [
           {
             element: <MainLayout />,

@@ -14,7 +14,7 @@ export default function AuthProvider({ children }) {
     const saved = getToken();
     if (!saved) {
       setTokenState(null);
-      setIsAuthenticated(false);
+      setIsAuthenticated(false); 
       return;
     }
 
@@ -29,13 +29,14 @@ export default function AuthProvider({ children }) {
     setIsAuthenticated(true);
   }, []);
 
-  // Called after login/register succeeds
+  // When user logs in, Token is saved, App instantly knows the user is authenticated
   function login(tokenFromBackend) {
     setToken(tokenFromBackend);
     setTokenState(tokenFromBackend);
     setIsAuthenticated(true);
   }
 
+  //When a user logs out, token is removed, user is kicked out of all protected pages.
   function logout() {
     clearToken();
     setTokenState(null);
@@ -47,5 +48,5 @@ export default function AuthProvider({ children }) {
     [token, isAuthenticated]
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>; //wraps the app and makes authentication state and functions available everywhere.
 }

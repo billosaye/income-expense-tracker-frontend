@@ -25,3 +25,4 @@ export default function AppShell({ children }) {
     </>
   );
 }
+ //AppShell handles global concerns (session expiration, toasts)
